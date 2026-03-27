@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Especialista Premium: Diagnóstico de Motores</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1e3c72;
+            --accent-cyan: #00d2ff;
+            --bg-light: #f8fafc;
+        }
+        body { 
+            background-color: var(--bg-light); 
+            font-family: 'Inter', sans-serif; 
+            color: #1e293b; 
+        }
+        .main-card { 
+            border: none; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+            background: white; 
+        }
+        .header { 
+            background: linear-gradient(135deg, var(--primary-blue), #2a5298); 
+            color: white; 
+            border-radius: 20px 20px 0 0; 
+            padding: 30px; 
+        }
+        .step-number { 
+            background: var(--accent-cyan); 
+            color: white; 
+            width: 30px; 
+            height: 30px; 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 50%; 
+            font-weight: bold; 
+            margin-right: 10px; 
+        }
+        .diagnosis-box { 
+            display: none; 
+            border-radius: 15px; 
+            overflow: hidden; 
+            margin-top: 30px; 
+            animation: slideUp 0.4s ease; 
+        }
+        @keyframes slideUp { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        .diagram-area { 
+            background: #fff; 
+            border: 2px dashed #cbd5e1; 
+            border-radius: 12px; 
+            padding: 20px; 
+            text-align: center; 
+            min-height: 250px;
+        }
+        .img-placeholder {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card main-card">
+                <div class="header text-center">
+                    <i class="bi bi-gear-wide-connected fs-1"></i>
+                    <h2 class="mt-2">Diagnóstico Técnico Industrial</h2>
+                    <p class="opacity-75">Sistemas de Partida Direta e Reversão</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <div class="mb-4">
+                        <label class="form-label h5"><span class="step-number">1</span>Selecione o tipo de partida:</label>
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <input type="radio" class="btn-check" name="sistema" id="p_direta" value="direta" checked>
+                                <label class="btn btn-outline-primary w-100 py-3 fw-bold" for="p_direta">DIRETA SIMPLES</label>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="radio" class="btn-check" name="sistema" id="p_reversao" value="reversao">
+                                <label class="btn btn-outline-primary w-100 py-3 fw-bold" for="p_reversao">COM REVERSÃO</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label h5"><span class="step-number">2</span>O que está acontecendo? (Descreva o problema)</label>
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text bg-white border-end-0"><i class="bi bi-chat-dots-fill text-primary"></i></span>
+                            <input type="text" id="userInput" class="form-control border-start-0" placeholder="Ex: motor ronca, não segura ligado, curto ao inverter...">
+                            <button onclick="analisarProblema()" class="btn btn-primary px-4 fw-bold">ANALISAR FALHA</button>
+                        </div>
+                        <div class="form-text mt-2">Tente palavras como: "sela", "ronca", "curto", "fase", "emergência", "reversão".</div>
+                    </div>
+
+                    <hr class="my-5">
+
+                    <div id="painelResultado" class="diagnosis-box">
+                        <div class="row g-4">
+                            <div class="col-md-7">
+                                <div class="p-3 bg-danger bg-opacity-10 border-start border-danger border-5 rounded-end mb-3">
+                                    <h6 class="text-danger fw-bold text-uppercase small">Causa Identificada:</h6>
+                                    <h5 id="resTitulo" class="fw-bold"></h5>
+                                </div>
+                                
+                                <div class="p-3 bg-success bg-opacity-10 border-start border-success border-5 rounded-end mb-4">
+                                    <h6 class="text-success fw-bold text-uppercase small">Plano de Ação:</h6>
+                                    <div id="resSolucao"></div>
+                                </div>
+
+                                <div class="d-grid gap-2 d-md-flex">
+                                    <a id="btnWeb" href="#" target="_blank" class="btn btn-outline-dark flex-grow-1">
+                                        <i class="bi bi-google me-2"></i>Ver fotos e esquemas na Web
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="diagram-area">
+                                    <h6 class="text-muted mb-3 fw-bold small">ILUSTRAÇÃO TÉCNICA</h6>
+                                    <div id="resImagem"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="text-center mt-4 text-muted small">
+                © 2026 Sistema Especialista de Manutenção Industrial
+            </footer>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Banco de dados de inteligência técnica
+    const db = {
+        comum: [ // Erros que acontecem em ambos os tipos
+            { keys: ["sela", "segura", "solta", "pulso"], titulo: "Falha no Contato de Selo (13-14)", sol: "1. Verifique se o contato auxiliar NA (13-14) está em paralelo com o botão LIGA.<br>2. Teste a continuidade dos cabos que saem da botoeira para o contator.", img: "contato_selo" },
+            { keys: ["nada", "não liga", "morto", "parado"], titulo: "Interrupção Total de Comando", sol: "1. Verifique se o botão de Emergência está travado.<br>2. Teste o contato 95-96 do Relé Térmico.<br>3. Verifique o fusível ou disjuntor de comando.", img: "emergencia" },
+            { keys: ["ronca", "fase", "vibra", "queima", "quente"], titulo: "Falta de Fase na Potência", sol: "1. Meça a tensão nas 3 fases na entrada do motor.<br>2. Verifique se algum fusível de força está queimado.<br>3. Verifique se os contatos de potência do contator estão carbonizados.", img: "falta_fase" }
+        ],
+        reversao: [ // Erros exclusivos de reversão
+            { keys: ["curto", "estouro", "fogo", "aperto", "inverte"], titulo: "Curto por Falha de Intertravamento", sol: "1. Você esqueceu o intertravamento elétrico!<br>2. O fio da bobina de K1 deve passar pelo NF de K2.<br>3. O fio da bobina de K2 deve passar pelo NF de K1.", img: "intertravamento" },
+            { keys: ["lado", "mesmo", "não vira", "inverter"], titulo: "Falta de Inversão de Fase", sol: "1. No contator K2, você deve trocar a posição de duas fases na saída (ex: L1 e L3).<br>2. Se entrar igual a K1, o motor sempre girará para o mesmo lado.", img: "inversao_fase" }
+        ]
+    };
+
+    function analisarProblema() {
+        const sistema = document.querySelector('input[name="sistema"]:checked').value;
+        const texto = document.getElementById('userInput').value.toLowerCase();
+        const painel = document.getElementById('painelResultado');
+
+        if (texto.length < 3) {
+            alert("Por favor, descreva o problema com mais detalhes.");
+            return;
+        }
+
+        // Busca primeiro no banco específico, depois no comum
+        let achado = null;
+        if (sistema === 'reversao') {
+            achado = db.reversao.find(f => f.keys.some(k => texto.includes(k)));
+        }
+        if (!achado) {
+            achado = db.comum.find(f => f.keys.some(k => texto.includes(k)));
+        }
+
+        if (achado) {
+            exibir(achado, sistema);
+        } else {
+            alert("Não entendi este sintoma. Tente usar palavras como 'ronca', 'curto', 'sela' ou 'parado'.");
+        }
+    }
+
+    function exibir(data, sistema) {
+        document.getElementById('resTitulo').innerText = data.titulo;
+        document.getElementById('resSolucao').innerHTML = `<p class="mb-0">${data.sol}</p>`;
+        
+        // Link de pesquisa web automático
+        const query = encodeURIComponent(`como resolver ${data.titulo} em partida ${sistema}`);
+        document.getElementById('btnWeb').href = `https://www.google.com/search?q=${query}&tbm=isch`;
+
+        // Renderização de Imagem/Ícone técnico
+        const imgDiv = document.getElementById('resImagem');
+        let iconHtml = '';
+        
+        switch(data.img) {
+            case 'contato_selo': 
+                iconHtml = '<i class="bi bi-toggle-on fs-1 text-primary"></i><br><small>Verifique Bornes 13-14</small>'; 
+                break;
+            case 'intertravamento': 
+                iconHtml = '<i class="bi bi-x-circle-fill fs-1 text-danger"></i><br><small>Esquema de Contatos NF Cruzados</small>'; 
+                break;
+            case 'falta_fase': 
+                iconHtml = '<i class="bi bi-lightning-charge fs-1 text-warning"></i><br><small>Teste de Tensão L1-L2-L3</small>'; 
+                break;
+            case 'emergencia': 
+                iconHtml = '<i class="bi bi-stop-btn fs-1 text-danger"></i><br><small>Botão de Emergência/Relé 95-96</small>'; 
+                break;
+            default: 
+                iconHtml = '<i class="bi bi-tools fs-1 text-secondary"></i>';
+        }
+        imgDiv.innerHTML = `<div class="mt-4">${iconHtml}</div>`;
+        
+        document.getElementById('painelResultado').style.display = 'block';
+        document.getElementById('painelResultado').scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
