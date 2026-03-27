@@ -1,0 +1,60 @@
+:root {
+    --primary-blue: #1e3c72;
+    --accent-cyan: #00d2ff;
+    --bg-light: #f8fafc;
+}
+
+body { 
+    background-color: var(--bg-light); 
+    font-family: 'Inter', sans-serif; 
+    color: #1e293b; 
+}
+
+.main-card { 
+    border: none; 
+    border-radius: 20px; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+    background: white; 
+}
+
+.header { 
+    background: linear-gradient(135deg, var(--primary-blue), #2a5298); 
+    color: white; 
+    border-radius: 20px 20px 0 0; 
+    padding: 30px; 
+}
+
+.step-number { 
+    background: var(--accent-cyan); 
+    color: white; 
+    width: 30px; 
+    height: 30px; 
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center; 
+    border-radius: 50%; 
+    font-weight: bold; 
+    margin-right: 10px; 
+}
+
+.diagnosis-box { 
+    display: none; 
+    border-radius: 15px; 
+    overflow: hidden; 
+    margin-top: 30px; 
+    animation: slideUp 0.4s ease; 
+}
+
+@keyframes slideUp { 
+    from { opacity: 0; transform: translateY(20px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+.diagram-area { 
+    background: #fff; 
+    border: 2px dashed #cbd5e1; 
+    border-radius: 12px; 
+    padding: 20px; 
+    text-align: center; 
+    min-height: 250px;
+}
